@@ -109,7 +109,8 @@ export default function WipePanel({ onBook }) {
     const t0 = performance.now()
     let prev = pts[0]
     const tick = (now) => {
-      const u = Math.min(1, (now - t0) / dur), f = u * (pts.length - 1), i = Math.min(pts.length - 2, Math.floor(f)), k = f - i
+      // a frame's timestamp can be a hair earlier than the click (t0), so clamp to 0
+      const u = Math.min(1, Math.max(0, (now - t0) / dur)), f = u * (pts.length - 1), i = Math.min(pts.length - 2, Math.floor(f)), k = f - i
       const p = { x: pts[i].x + (pts[i + 1].x - pts[i].x) * k, y: pts[i].y + (pts[i + 1].y - pts[i].y) * k }
       wipe(prev.x, prev.y, p.x, p.y); prev = p
       moveSqueegee(p)

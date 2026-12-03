@@ -1,15 +1,15 @@
 const STEPS = [
   {
-    title: 'Request a time',
-    text: 'Tell us how many panels you have, then pick a day and a time window. It takes about a minute.',
+    title: 'Tell us what you need',
+    text: 'Pick the services, then ask for a free quote or book a time. It takes about a minute.',
   },
   {
-    title: 'We confirm with you',
-    text: 'We text or call to lock in the time and answer any questions about your system.',
+    title: 'You get a price first',
+    text: 'For a free quote, Brandon comes out and looks it over. For a booking, we text or call to confirm the time and price.',
   },
   {
-    title: 'Your panels get washed',
-    text: 'Every panel, edge to edge: dust, pollen, droppings and water spots off the glass.',
+    title: 'The work gets done',
+    text: 'Panels washed edge to edge, gutters cleared or guarded, windows cleaned inside and out.',
   },
 ]
 
@@ -18,7 +18,7 @@ export default function HowItWorks() {
     <section id="how" className="section how">
       <div className="container">
         <div className="section-head">
-          <h2>How booking works</h2>
+          <h2>How it works</h2>
           <p>Three steps, and only the first one is on you.</p>
         </div>
         <ol className="steps">

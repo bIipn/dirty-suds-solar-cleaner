@@ -16,7 +16,7 @@ npm run build:preview  # dist-single/index.html — one self-contained file to s
 
 1. Push this folder to GitHub and import it in Vercel (or run `vercel` in the folder).
    Vercel detects Vite on its own, and deploys `api/book.js` as the booking endpoint.
-2. Booking emails go out through [Resend](https://resend.com) (free tier is plenty).
+2. Request emails (free quotes and bookings) go out through [Resend](https://resend.com) (free tier is plenty).
    In Vercel → Project → Settings → Environment Variables, add:
    - `RESEND_API_KEY` — from Resend
    - `BOOKING_TO_EMAIL` — `dirtysudssolarcleaning@outlook.com`
@@ -32,7 +32,8 @@ send it by Messenger, text, or email instead.
 
 | What | Where |
 | --- | --- |
-| Phone, email, towns, links, days off | `src/data/business.js` |
+| Services, phone, email, towns, links, days off | `src/data/business.js` |
+| Why-clean facts and their sources | `src/components/Why.jsx` |
 | Reviews (real ones only, word for word) | `src/data/reviews.js` |
 | Job photos | `src/data/photos.js` + `src/assets/work/` |
 | Page copy | `src/components/*.jsx` |

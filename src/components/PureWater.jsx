@@ -39,15 +39,11 @@ export default function PureWater() {
           <ul className="pure-points">
             {POINTS.map(({ icon: Icon, title, text }) => (
               <li key={title}>
-                <span className="pure-icon" aria-hidden="true"><Icon size={22} /></span>
+                <span className="suds-icon" aria-hidden="true"><Icon size={22} /></span>
                 <div><h3>{title}</h3><p>{text}</p></div>
               </li>
             ))}
           </ul>
-          <div className="also">
-            <h3>We also clean</h3>
-            <ul>{business.alsoClean.map((s) => <li key={s}>{s}</li>)}</ul>
-          </div>
         </div>
       </div>
     </section>

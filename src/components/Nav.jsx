@@ -2,8 +2,10 @@ import { useEffect, useState } from 'react'
 import { Menu, Phone, X } from 'lucide-react'
 import Wordmark from './Wordmark'
 import { business, telHref } from '../data/business'
+import { presetRequest } from '../lib/request'
 
 const LINKS = [
+  ['#services', 'Services'],
   ['#why', 'Why clean'],
   ['#clean', 'How we clean'],
   ['#work', 'Our work'],
@@ -44,7 +46,7 @@ export default function Nav() {
               <Phone size={17} aria-hidden="true" /> <span>{business.phone}</span>
             </a>
           )}
-          <a className="btn btn-primary btn-sm" href="#book" onClick={() => setOpen(false)}>Book a cleaning</a>
+          <a className="btn btn-primary btn-sm" href="#book" onClick={() => { setOpen(false); presetRequest({ type: 'quote' }) }}>Get a free quote</a>
           <button
             type="button" className="nav-toggle" aria-expanded={open} aria-controls="mobile-menu"
             onClick={() => setOpen((o) => !o)}
@@ -56,7 +58,7 @@ export default function Nav() {
       </div>
       <nav id="mobile-menu" className="nav-sheet" hidden={!open} aria-label="Mobile">
         {LINKS.map(([href, label]) => <a key={href} href={href} onClick={() => setOpen(false)}>{label}</a>)}
-        <a className="btn btn-primary" href="#book" onClick={() => setOpen(false)}>Book a cleaning</a>
+        <a className="btn btn-primary" href="#book" onClick={() => { setOpen(false); presetRequest({ type: 'quote' }) }}>Get a free quote</a>
       </nav>
     </header>
   )

@@ -1,5 +1,6 @@
 import Wordmark from './Wordmark'
 import { business, telHref } from '../data/business'
+import { presetRequest } from '../lib/request'
 
 export default function Footer() {
   const { links } = business
@@ -8,7 +9,7 @@ export default function Footer() {
       <div className="container footer-grid">
         <div className="footer-brand">
           <Wordmark tone="light" size="md" />
-          <p>Pure-water solar panel cleaning for Amador and El Dorado County. Locally owned in {business.baseTown}, CA.</p>
+          <p>Solar panel cleaning, gutter guards, gutters and windows for Amador and El Dorado County. Locally owned in {business.baseTown}, CA.</p>
         </div>
         <div>
           <h2 className="footer-h">Get in touch</h2>
@@ -16,7 +17,7 @@ export default function Footer() {
             {business.phone && <li><a href={telHref(business.phone)}>{business.phone}</a></li>}
             {business.email && <li><a href={`mailto:${business.email}`}>{business.email}</a></li>}
             <li><a href={links.messenger} target="_blank" rel="noreferrer">Message on Facebook</a></li>
-            <li><a href="#book">Book a cleaning</a></li>
+            <li><a href="#book" onClick={() => presetRequest({ type: 'quote' })}>Get a free quote</a></li>
           </ul>
         </div>
         <div>

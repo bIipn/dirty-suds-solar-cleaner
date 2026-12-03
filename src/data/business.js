@@ -13,8 +13,17 @@ export const business = {
   // Jackson from the Facebook page; the rest from their Nextdoor/Yelp listings and posted jobs
   serviceArea: ['Jackson', 'Sutter Creek', 'Ione', 'Diamond Springs'],
 
-  // straight from their About: "solar panels, solar fields, gutters and outside windows"
-  alsoClean: ['Solar fields', 'Gutters', 'Outside windows'],
+  // What Dirty Suds does, in page order: the Services panel and the request form both read this.
+  // From their About ("solar panels, solar fields, gutters and outside windows") plus Ev's notes
+  // (Dec 2026): inside windows too, and Brandon installs gutter guards.
+  // id picks the icon (see Services.jsx). solar: true makes the form ask about panel count and mounting.
+  services: [
+    { id: 'solar', name: 'Solar panel cleaning', text: 'Pure water, no chemicals. Every panel brushed and rinsed by hand.', solar: true },
+    { id: 'fields', name: 'Solar fields', text: 'Ground-mount arrays and bigger systems, cleaned the same way.', solar: true },
+    { id: 'guards', name: 'Gutter guards', text: 'Installed to keep leaves and pine needles out. Brandon comes out and quotes it free.' },
+    { id: 'gutters', name: 'Gutter cleaning', text: 'Cleared of leaves and needles so the water drains where it should.' },
+    { id: 'windows', name: 'Windows', text: 'Washed inside and out.' },
+  ],
 
   // shown on the Facebook review tile; update it from the page now and then
   facebookRecommend: '88% recommend, 7 reviews',
